@@ -20,7 +20,38 @@
     --radius: 8px;
   }
 
+  /* ---- Themes ---- */
+  :root[data-theme="dark"] {
+    --bg: #14141f;
+    --board: #29293d;
+    --cell: #38384f;
+    --text-dark: #ece9f5;
+    --text-light: #f9f6f2;
+    --accent: #6c5ce7;
+    --accent-hover: #7d6ef0;
+  }
+  :root[data-theme="ocean"] {
+    --bg: #eaf6f9;
+    --board: #3d6b7a;
+    --cell: #5c8a99;
+    --text-dark: #1f4855;
+    --text-light: #f4fbfd;
+    --accent: #2a9d8f;
+    --accent-hover: #34b3a3;
+  }
+  :root[data-theme="candy"] {
+    --bg: #fff0f6;
+    --board: #cf7aa6;
+    --cell: #e79bc2;
+    --text-dark: #8e2a5f;
+    --text-light: #fff6fb;
+    --accent: #e84393;
+    --accent-hover: #f155a3;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { transition: background 0.35s ease; }
 
   html, body {
     height: 100%;
@@ -144,6 +175,42 @@
   button.btn:active { transform: translateY(1px); }
   button.btn:focus-visible { outline: 3px solid rgba(143,122,102,0.5); outline-offset: 2px; }
 
+  .themes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .themes .themes-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .swatches { display: flex; gap: 8px; }
+  .swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+  }
+  .swatch:hover { transform: scale(1.12); }
+  .swatch:focus-visible { outline: 3px solid rgba(143,122,102,0.5); outline-offset: 2px; }
+  .swatch[aria-pressed="true"] {
+    border-color: var(--text-dark);
+    transform: scale(1.12);
+  }
+  .swatch.classic { background: linear-gradient(135deg,#eee4da 0 50%,#f2b179 50% 100%); }
+  .swatch.dark    { background: linear-gradient(135deg,#38384f 0 50%,#6c5ce7 50% 100%); }
+  .swatch.ocean   { background: linear-gradient(135deg,#5c8a99 0 50%,#2a9d8f 50% 100%); }
+  .swatch.candy   { background: linear-gradient(135deg,#e79bc2 0 50%,#e84393 50% 100%); }
+
   .board-wrap {
     position: relative;
     background: var(--board);
@@ -218,6 +285,48 @@
   .t2048 { background:#edc22e; color:#f9f6f2; box-shadow: 0 0 24px rgba(237,194,46,0.6); }
   .tbig  { background:#3c3a32; color:#f9f6f2; }
 
+  /* Dark theme tiles */
+  :root[data-theme="dark"] .t2    { background:#3a3a52; color:#ece9f5; }
+  :root[data-theme="dark"] .t4    { background:#45456a; color:#ece9f5; }
+  :root[data-theme="dark"] .t8    { background:#5a4bd0; color:#f9f6f2; }
+  :root[data-theme="dark"] .t16   { background:#6c5ce7; color:#f9f6f2; }
+  :root[data-theme="dark"] .t32   { background:#8067f0; color:#f9f6f2; }
+  :root[data-theme="dark"] .t64   { background:#9b7bff; color:#f9f6f2; }
+  :root[data-theme="dark"] .t128  { background:#c471ed; color:#f9f6f2; }
+  :root[data-theme="dark"] .t256  { background:#d65db1; color:#f9f6f2; }
+  :root[data-theme="dark"] .t512  { background:#e84393; color:#f9f6f2; }
+  :root[data-theme="dark"] .t1024 { background:#ff6b9d; color:#f9f6f2; }
+  :root[data-theme="dark"] .t2048 { background:#ffd166; color:#2a2a3a; box-shadow:0 0 24px rgba(255,209,102,0.6); }
+  :root[data-theme="dark"] .tbig  { background:#f8f8ff; color:#2a2a3a; }
+
+  /* Ocean theme tiles */
+  :root[data-theme="ocean"] .t2    { background:#d7ecf1; color:#1f4855; }
+  :root[data-theme="ocean"] .t4    { background:#b8dde6; color:#1f4855; }
+  :root[data-theme="ocean"] .t8    { background:#7fc6d6; color:#0d3540; }
+  :root[data-theme="ocean"] .t16   { background:#4db3c9; color:#f4fbfd; }
+  :root[data-theme="ocean"] .t32   { background:#2a9d8f; color:#f4fbfd; }
+  :root[data-theme="ocean"] .t64   { background:#1f8a7d; color:#f4fbfd; }
+  :root[data-theme="ocean"] .t128  { background:#2a7dae; color:#f4fbfd; }
+  :root[data-theme="ocean"] .t256  { background:#2364a0; color:#f4fbfd; }
+  :root[data-theme="ocean"] .t512  { background:#274b8f; color:#f4fbfd; }
+  :root[data-theme="ocean"] .t1024 { background:#3a3f8f; color:#f4fbfd; }
+  :root[data-theme="ocean"] .t2048 { background:#f4a261; color:#f4fbfd; box-shadow:0 0 24px rgba(244,162,97,0.6); }
+  :root[data-theme="ocean"] .tbig  { background:#e76f51; color:#f4fbfd; }
+
+  /* Candy theme tiles */
+  :root[data-theme="candy"] .t2    { background:#ffe0ef; color:#8e2a5f; }
+  :root[data-theme="candy"] .t4    { background:#ffc7e0; color:#8e2a5f; }
+  :root[data-theme="candy"] .t8    { background:#ff9ecb; color:#fff6fb; }
+  :root[data-theme="candy"] .t16   { background:#ff7ab8; color:#fff6fb; }
+  :root[data-theme="candy"] .t32   { background:#f55fa6; color:#fff6fb; }
+  :root[data-theme="candy"] .t64   { background:#e84393; color:#fff6fb; }
+  :root[data-theme="candy"] .t128  { background:#c56cf0; color:#fff6fb; }
+  :root[data-theme="candy"] .t256  { background:#a55eea; color:#fff6fb; }
+  :root[data-theme="candy"] .t512  { background:#8854d0; color:#fff6fb; }
+  :root[data-theme="candy"] .t1024 { background:#6c5ce7; color:#fff6fb; }
+  :root[data-theme="candy"] .t2048 { background:#ffd93d; color:#8e2a5f; box-shadow:0 0 24px rgba(255,217,61,0.6); }
+  :root[data-theme="candy"] .tbig  { background:#5a3a8e; color:#fff6fb; }
+
   .overlay {
     position: absolute;
     inset: 0;
@@ -278,6 +387,16 @@
     <div class="toolbar">
       <div class="hint">Use <b>arrow keys</b> or <b>swipe</b> to move.</div>
       <button class="btn" id="newGame">New Game</button>
+    </div>
+
+    <div class="themes">
+      <span class="themes-label">Theme</span>
+      <div class="swatches" id="swatches" role="group" aria-label="Color theme">
+        <button class="swatch classic" data-set="classic" title="Classic" aria-label="Classic theme" aria-pressed="true"></button>
+        <button class="swatch dark" data-set="dark" title="Dark" aria-label="Dark theme" aria-pressed="false"></button>
+        <button class="swatch ocean" data-set="ocean" title="Ocean" aria-label="Ocean theme" aria-pressed="false"></button>
+        <button class="swatch candy" data-set="candy" title="Candy" aria-label="Candy theme" aria-pressed="false"></button>
+      </div>
     </div>
 
     <div class="board-wrap" id="boardWrap">
@@ -558,6 +677,20 @@
   });
 
   document.getElementById("newGame").addEventListener("click", newGame);
+
+  // ---- theme switching ----
+  const swatches = document.getElementById("swatches");
+  function setTheme(name) {
+    if (name === "classic") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", name);
+    swatches.querySelectorAll(".swatch").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.set === name))
+    );
+  }
+  swatches.addEventListener("click", (e) => {
+    const btn = e.target.closest(".swatch");
+    if (btn) setTheme(btn.dataset.set);
+  });
 
   newGame();
 })();
